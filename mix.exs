@@ -5,7 +5,7 @@ defmodule ExponentServerSdk.Mixfile do
     [
       app: :exponent_server_sdk,
       version: "0.2.0",
-      elixir: "~> 1.7.2",
+      elixir: "~> 1.14",
       name: "ExponentServerSdk",
       description: "Exponent Push Notification API library for Elixir",
       source_url: "https://github.com/rdrop/exponent-server-sdk-elixir",
@@ -16,18 +16,16 @@ defmodule ExponentServerSdk.Mixfile do
   end
 
   def application do
-    [applications: [:logger, :httpoison, :poison]]
+    [extra_applications: [:logger]]
   end
 
   defp deps do
     [
-      {:httpoison, ">= 1.2.0"},
-      {:poison, "~> 3.1.0"},
-      {:dialyze, "~> 0.2.1", only: [:dev, :test]},
-      {:credo, "~> 0.10.0", only: [:dev, :test]},
+      {:httpoison, "~> 2.0"},
+      {:jason, "~> 1.4"},
+      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:mock, "~> 0.3.2", only: :test},
-      {:ex_doc, ">= 0.0.0", only: [:dev, :test]},
-      {:inch_ex, ">= 0.0.0", only: [:dev, :test]}
+      {:ex_doc, "~> 0.31", only: [:dev, :test], runtime: false}
     ]
   end
 
